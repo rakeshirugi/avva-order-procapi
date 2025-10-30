@@ -1,0 +1,20 @@
+#%RAML 1.0 SecurityScheme
+type: OAuth 2.0
+description: Apply the OAuth 2.0 security policy to resource methods for authenticating API requests
+describedBy:
+  headers:
+    client_id:
+      type: string
+    client_secret:
+      type: string
+  responses:
+    401:
+      body:
+        application/json:
+          example: !include ../Example/400.json
+    404:
+      body:
+        application/json:
+          example: !include ../Example/401.json
+            
+  

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="implimentation-test-suite.xml" />
+	<munit:test name="implimentation-test-suite-implimentationFlowTest1" doc:id="9d2e55fd-3bd1-4d74-99dd-222e7a67a633" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="2532c146-fab7-46b6-be42-a0768ce2cfa1" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="avva_prod_sysapi" attributeName="doc:name" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value='#[%dw 2.0&#10;output application/json&#10;---&#10;{&#10;    "status": "202",&#10;    "meg": "created"&#10;}]' />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="Set Event" doc:id="ebb6fd37-a84c-48e5-ab2e-001e0980bb3d" >
+				<munit:payload value='#[[&#10;  {&#10;    "billing": {&#10;      "first_name": "rakesh",&#10;      "last_name": "r",&#10;      "company": "",&#10;      "address_1": "32 g floor",&#10;      "address_2": "2nd cross",&#10;      "city": "bangalore",&#10;      "state": "KA",&#10;      "postcode": "560040",&#10;      "country": "IN",&#10;      "email": "rakeshirugi@gmail.com",&#10;      "phone": "9964336487"&#10;    }&#10;  }&#10;]]' />
+			</munit:set-event>
+			<flow-ref doc:name="Flow-ref to implimentationFlow" doc:id="3d309dfa-8ac5-40ae-adb1-721aeb6d0142" name="implimentationFlow"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert doc:name="Assert expression" doc:id="dc2cb38a-3255-4eb9-8d8a-582ed9d67538" />
+		</munit:validation>
+	</munit:test>
+
+
+</mule>

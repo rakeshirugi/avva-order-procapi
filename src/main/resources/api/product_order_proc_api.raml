@@ -1,0 +1,25 @@
+#%RAML 1.0
+title: product_order_proc_api
+
+uses:
+  lib: exchange_modules/8f69ec20-677d-4986-bce4-cf37e34bf769/common-libary/1.0.1/1-common-libary.raml
+
+securedBy:
+  - lib.commonsecurity
+
+/order:
+  post:
+    body:
+      application/json:
+        example: !include /Example/request_file.json
+    responses:
+      200:
+        body:
+          application/json:
+            example: !include /Example/response_file.json
+
+/apihealth:
+  type: lib.apihealth
+  
+      
+          

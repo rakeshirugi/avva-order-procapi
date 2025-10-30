@@ -1,0 +1,15 @@
+#%RAML 1.0 Library
+usage: this common libary
+
+securitySchemes:
+  commonsecurity: !include security/securityScheme.raml
+  
+resourceTypes:
+  apihealth:
+    get:
+      responses:
+        200:
+          body:
+            application/json:
+              example: !include Example/apihealth.json
+                

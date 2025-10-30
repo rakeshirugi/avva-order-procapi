@@ -1,0 +1,16 @@
+[
+  {
+    "Customer_Name": "rakesh r",
+    "order_no": 5965,
+    "Customer_ph": "9964336487",
+    "customer_mail": "rakeshirugi@gmail.com",
+    "Shipping_add": {
+      "address": "32 g floor2nd cross",
+      "city": "bangalore",
+      "pincode": "560040"
+    },
+    "product": "KHADAK | BHAJRA (SAJJE) ROTI I Ready to eat (Pack of 2-20 Piece Each Box)",
+    "qty": 1,
+    "payment": "Cash on delivery"
+  }
+]

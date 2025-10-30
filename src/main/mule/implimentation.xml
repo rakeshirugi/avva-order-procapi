@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+	<flow name="implimentationFlow" doc:id="f1037aa3-e272-49aa-931a-167b25858c5a" >
+		<logger level="INFO" doc:name="Logger" doc:id="2c135a39-3af4-4ee2-855d-9455834b7d82" message="#[payload]"/>
+		<ee:transform doc:name="Transform Message" doc:id="4d09ff36-839a-420d-b5c4-a190b1763020" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[payload map {
+      "FirstName": $.billing.first_name,
+      "lastName" : $.billing.last_name,
+    "order_no":$.id,
+     "Customer_ph": $.billing.phone,
+     "customer_mail":$.billing.email,
+     "Shipping_add": {
+         "address": $.billing.address_1,
+         "city":$.billing.city,
+         "pincode":$.billing.postcode
+     },
+     "product":($.line_items.name)[0],
+     "qty":($.line_items.quantity)[0],
+     "payment":$.payment_method_title
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger" doc:id="50eb11d1-85aa-4347-b5d2-8c910e09454d" />
+		<http:request method="POST" doc:name="avva_prod_sysapi" doc:id="38bc6922-e1f0-45b6-8ce7-c75bd21b6b56" url="http://localhost:8084"/>
+	</flow>
+</mule>
